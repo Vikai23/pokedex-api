@@ -42,7 +42,6 @@ public class GenerationService {
     }
 
     public List<Pokemon> findStarters(Integer id) {
-        // Confere se a geração existe antes de buscar
         findById(id);
         return pokemonRepository.findByGenerationAndStarterTrueOrderByIdAsc(id);
     }

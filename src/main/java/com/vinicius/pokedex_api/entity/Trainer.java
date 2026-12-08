@@ -6,8 +6,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
-// Um treinador, que é a conta do app.
-// Para entrar, basta digitar o mesmo nome usado na hora de criar a conta.
 @Entity
 public class Trainer {
 

@@ -12,7 +12,6 @@ import jakarta.persistence.OrderBy;
 
 import java.util.List;
 
-// Um membro da Elite dos 4 de uma geração
 @Entity
 public class EliteFourMember {
 
@@ -20,34 +19,24 @@ public class EliteFourMember {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Número da geração
     private Integer generation;
 
-    // Ordem em que ele é enfrentado (1 a 4)
     private Integer position;
 
     private String name;
 
-    // Onde a Elite dos 4 fica (ex: Platô Índigo)
     private String place;
 
-    // Tipos de Pokémon que ele usa, separados por vírgula
     private String types;
 
-    // Onde fica o lugar na imagem do mapa da região, em pixels.
-    // Fica null quando o lugar não aparece no mapa (a de Johto fica em Kanto).
-    // O nome da coluna fica escrito porque o Hibernate transformaria "mapX" em "mapx".
     @Column(name = "map_x")
     private Integer mapX;
 
     @Column(name = "map_y")
     private Integer mapY;
 
-    // Sprite do treinador (imagem do Pokémon Showdown)
     private String spriteUrl;
 
-    // Time dele no jogo, na ordem da batalha (relação 1:N).
-    // EAGER: o time já vem junto quando a API busca a Elite dos 4.
     @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "elite_four_member_id")
     @OrderBy("slot")

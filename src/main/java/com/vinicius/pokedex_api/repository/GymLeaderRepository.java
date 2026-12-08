@@ -7,6 +7,5 @@ import java.util.List;
 
 public interface GymLeaderRepository extends JpaRepository<GymLeader, Long> {
 
-    // Os líderes de uma geração, na ordem das insígnias
     List<GymLeader> findByGenerationOrderByBadgeAsc(Integer generation);
 }

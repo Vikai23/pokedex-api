@@ -7,6 +7,5 @@ import java.util.List;
 
 public interface EliteFourMemberRepository extends JpaRepository<EliteFourMember, Long> {
 
-    // Os 4 membros de uma geração, na ordem em que são enfrentados
     List<EliteFourMember> findByGenerationOrderByPositionAsc(Integer generation);
 }

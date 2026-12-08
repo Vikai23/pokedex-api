@@ -7,12 +7,9 @@ import java.util.List;
 
 public interface PokemonRepository extends JpaRepository<Pokemon, Integer> {
 
-    // Os iniciais de todas as gerações
     List<Pokemon> findByStarterTrueOrderByIdAsc();
 
-    // Os 3 iniciais de uma geração
     List<Pokemon> findByGenerationAndStarterTrueOrderByIdAsc(Integer generation);
 
-    // Todos os Pokémon de uma linha de evolução, do primeiro ao último estágio
     List<Pokemon> findByFirstStageIdOrderByIdAsc(Integer firstStageId);
 }

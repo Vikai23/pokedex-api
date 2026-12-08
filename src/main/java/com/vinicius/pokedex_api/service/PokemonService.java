@@ -30,7 +30,6 @@ public class PokemonService {
                 .orElseThrow(() -> new ResourceNotFoundException("Pokémon não encontrado: " + id));
     }
 
-    // A linha de evolução inteira do Pokémon (ex: Ivysaur devolve Bulbasaur, Ivysaur e Venusaur)
     public List<Pokemon> findEvolutions(Integer id) {
         Pokemon pokemon = findById(id);
         return pokemonRepository.findByFirstStageIdOrderByIdAsc(pokemon.getFirstStageId());

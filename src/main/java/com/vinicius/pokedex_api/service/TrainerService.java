@@ -23,7 +23,6 @@ public class TrainerService {
         return trainerRepository.findAll(Sort.by("id"));
     }
 
-    // Cria a conta. O nome não pode estar vazio nem já existir.
     public Trainer create(String name) {
         String cleanName = checkName(name);
 
@@ -33,7 +32,6 @@ public class TrainerService {
         return trainerRepository.save(new Trainer(cleanName));
     }
 
-    // Entra na conta: o nome precisa ser igual ao usado na hora de criar
     public Trainer login(String name) {
         String cleanName = checkName(name);
 
@@ -42,7 +40,6 @@ public class TrainerService {
                         "Nenhuma conta com esse nome. Crie uma conta primeiro."));
     }
 
-    // Tira os espaços das pontas do nome e confere se sobrou alguma coisa
     private String checkName(String name) {
         if (name == null || name.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Digite um nome.");
